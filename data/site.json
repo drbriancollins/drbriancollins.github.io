@@ -6,6 +6,10 @@
  "updated": "November 2026",
  "links": [
   {
+   "label": "Inceptics",
+   "url": "https://www.inceptics.au/"
+  },
+  {
    "label": "LinkedIn",
    "url": "https://www.linkedin.com/in/drbriancollins"
   },
@@ -16,10 +20,6 @@
   {
    "label": "ResearchGate",
    "url": "https://www.researchgate.net/profile/Brian-Collins-6"
-  },
-  {
-   "label": "Inceptics",
-   "url": "https://www.inceptics.au/"
   }
  ],
  "stats": [
