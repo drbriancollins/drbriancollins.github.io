@@ -109,8 +109,8 @@ def build_index():
     )
     about = "".join(f"<p>{e(p)}</p>" for p in SITE["about"])
     about = about.replace(
-        "Sample code is on GitHub.",
-        'Sample code is on <a href="https://github.com/drbriancollins/MySampleWork" rel="noopener">GitHub</a>.',
+        "through Inceptics.",
+        'through <a href="https://www.inceptics.au/" rel="noopener">Inceptics</a>.',
     )
     def exp_card(g):
         chips = "".join(f"<li>{e(i)}</li>" for i in g["items"])
