@@ -68,11 +68,20 @@ def main(path):
         for r in ET.fromstring(z.read("word/_rels/document.xml.rels")).iter(q("Relationship", PR))
         if r.get("TargetMode") == "External"
     }
+    # Style IDs can be numeric (e.g. after a Google Docs round trip): map each
+    # ID to its display name without spaces ("Heading 1" -> "Heading1").
+    names = {}
+    if "word/styles.xml" in z.namelist():
+        for st in ET.fromstring(z.read("word/styles.xml")).iter(q("style")):
+            n = st.find(q("name"))
+            if n is not None:
+                names[st.get(q("styleId"))] = n.get(q("val")).replace(" ", "")
     body = ET.fromstring(z.read("word/document.xml")).find(q("body"))
     sections, note = [], ""
     for p in body.iter(q("p")):
         st = p.find(f"{q('pPr')}/{q('pStyle')}")
         style = st.get(q("val")) if st is not None else "Normal"
+        style = names.get(style, style)
         text = "".join(t.text or "" for t in p.iter(q("t"))).strip()
         if not text:
             continue
@@ -91,6 +100,8 @@ def main(path):
     dead = sum(1 for s in sections for i in s["items"] if "(link)" in i and "<a " not in i)
     if dead:
         print(f"WARNING: {dead} entries show '(link)' without a URL")
+    if not any(s["items"] for s in sections):
+        sys.exit("ERROR: no entries found; publications.json left unchanged")
     out = Path(__file__).resolve().parent.parent / "data" / "publications.json"
     out.write_text(json.dumps({"note": note, "sections": sections}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {out} ({sum(len(s['items']) for s in sections)} entries)")
